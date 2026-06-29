@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tomato Disease Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: url("/static/bg1.jpg.jpeg") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .container {
+            width: 450px;
+            margin: 120px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+            color: #fff;
+        }
+
+        button {
+            padding: 10px 25px;
+            background-color: #ff3333;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #cc0000;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .result-box h3, 
+        .result-box p, 
+        .result-box h4 {
+            margin-left: 10px;
+        }
+
+        .result-box ul {
+            margin-left: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🌿 Tomato Disease Detector</h2>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result-box">
+        <h3>🩺 Disease Detected:</h3>
+        <p><b>{{ prediction }}</b></p>
+
+        <p><b>Confidence:</b> {{ confidence }}%</p>
+
+        <hr>
+
+        <h4>🧪 Recommended Product:</h4>
+        <p>{{ recommended_product }}</p>
+
+        <h4>📌 Dosage Per Litre:</h4>
+        <p>{{ dosage }}</p>
+
+        <h4>⏳ Spray Interval:</h4>
+        <p>{{ spray_interval }}</p>
+
+        <h4>🧴 Other Pesticides You Can Use:</h4>
+        <ul>
+            {% for item in pesticides %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        <h4>🌱 Farming Tips:</h4>
+        <p>{{ tips }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
